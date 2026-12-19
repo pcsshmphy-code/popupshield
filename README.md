@@ -3,6 +3,8 @@
 Windows에서 **광고 창·이상한 웹사이트가 저절로 뜨는 원인**을 찾아 치료하고, 다시 생기지 않게 막는 도구입니다.
 설치할 것이 없습니다. Windows에 기본으로 들어 있는 PowerShell만 사용합니다.
 
+**[⬇ 최신 버전 받기](https://github.com/pcsshmphy-code/popupshield/releases/latest)** · **[웹사이트·사용 가이드](https://pcsshmphy-code.github.io/popupshield/)** · **[문의·오류 제보](https://github.com/pcsshmphy-code/popupshield/issues)**
+
 ## 바로 쓰기
 
 | 파일 | 하는 일 |

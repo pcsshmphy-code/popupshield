@@ -107,8 +107,32 @@ try {
             -Headers $H -ContentType 'application/zip' -InFile $zip -UseBasicParsing | Out-Null
         Say 'zip을 Release에 올렸습니다'
     }
+    # 6) 저장소 검색용 주제(topics)
+    try { Api PUT "/repos/$Owner/$Repo/topics" @{ names = @('adware-removal', 'popup-blocker', 'windows', 'powershell', 'korean', 'ad-blocker', 'malware-removal') } | Out-Null }
+    catch { Say "주제 설정 실패: $($_.Exception.Message)" }
 }
 finally { Pop-Location }
+
+# 7) 검색엔진 알림(IndexNow: Bing·네이버 등, 계정 불필요). web\ 에 32자리 키 파일이 있을 때만.
+$keyFile = Get-ChildItem -LiteralPath (Join-Path $root 'web') -Filter *.txt | Where-Object { $_.BaseName -match '^[0-9a-f]{32}$' } | Select-Object -First 1
+if ($keyFile) {
+    $key = $keyFile.BaseName
+    Say '사이트 배포를 기다린 뒤 검색엔진에 알립니다(최대 5분)'
+    $live = $false
+    for ($i = 0; $i -lt 30 -and -not $live; $i++) {
+        Start-Sleep -Seconds 10
+        try { $live = ((Invoke-WebRequest -Uri "$site$key.txt" -UseBasicParsing -Headers @{ 'Cache-Control' = 'no-cache' }).Content.Trim() -eq $key) } catch { }
+    }
+    if ($live) {
+        $urls = @([regex]::Matches([IO.File]::ReadAllText((Join-Path $root 'web\sitemap.xml')), '<loc>([^<]+)</loc>') | ForEach-Object { $_.Groups[1].Value })
+        $hostName = ([Uri]$site).Host
+        $body = $utf8.GetBytes((ConvertTo-Json @{ host = $hostName; key = $key; keyLocation = "$site$key.txt"; urlList = $urls }))
+        try {
+            $r = Invoke-WebRequest -Method POST -Uri 'https://api.indexnow.org/indexnow' -Body $body -ContentType 'application/json; charset=utf-8' -UseBasicParsing
+            Say "검색엔진 알림 완료: 주소 $($urls.Count)개 (응답 $($r.StatusCode))"
+        } catch { Say "검색엔진 알림 실패: $($_.Exception.Message)" }
+    } else { Say '사이트에 키 파일이 아직 안 보여 검색엔진 알림을 건너뜀(나중에 다시 실행하면 됨)' }
+}
 
 Write-Host ''
 Write-Host "완료"

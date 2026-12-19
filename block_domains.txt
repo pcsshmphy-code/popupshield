@@ -1,0 +1,7 @@
+# 광고팝업차단기 - 추가로 막을 광고 중계 주소
+# '보호 켜기'를 실행하면 크롬·엣지·웨일·브레이브(URL 차단 정책)와 hosts 파일(관리자 권한)에서 차단합니다.
+# 기본으로 막는 주소: mediacategory.com, searchforad.net, webmastertool.co, chatgot.co.kr,
+#                    chatopenai.co.kr, searchconsole.co.kr, searchcategory.co.kr, weaping.co.kr
+# 광고 창이 뜰 때 주소창에 잠깐 보였던 중계 주소를 한 줄에 하나씩 적으세요. (www. 는 빼도 됩니다)
+# 예)
+# adclick.example.com

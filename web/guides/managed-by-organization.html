@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pcsshmphy-code.github.io/popupshield/guides/managed-by-organization.html">
+<title>크롬 "조직에서 관리하는 브라우저입니다" 뜻과 해제 방법 — 광고팝업차단기</title>
+<meta name="description" content="개인 PC인데 크롬에 '조직에서 관리하는 브라우저입니다'가 보이는 이유는 브라우저 정책이 설정되었기 때문입니다. 정상인 경우와 광고 프로그램이 넣은 경우를 구별하고 정책을 확인·삭제하는 방법.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#f0b429" d="M16 2 4 7v8c0 7.5 5.1 13.2 12 15 6.9-1.8 12-7.5 12-15V7L16 2z"/><path fill="#1f3b63" d="M11 15.5l3.5 3.5L21.5 12l1.8 1.8-8.8 8.8-5.3-5.3z"/></svg>
+      광고팝업차단기
+    </a>
+    <nav class="nav"><a href="../">홈</a><a href="./" aria-current="page">해결 가이드</a><a href="../privacy.html" class="hide-sm">개인정보처리방침</a></nav>
+  </div>
+</header>
+
+<main class="wrap narrow">
+<article class="post">
+  <h1>크롬 "조직에서 관리하는 브라우저입니다" 뜻과 해제 방법</h1>
+  <p class="meta">해결 가이드 · 2026년 12월 갱신</p>
+
+  <p>크롬 메뉴나 설정 화면에 <b>"조직에서 관리하는 브라우저입니다"</b>가 보이면, 이 PC에 크롬 <b>정책</b>이 하나 이상 설정되어 있다는 뜻입니다. 정책은 원래 회사·학교가 PC를 일괄 관리하려고 쓰는 기능인데, 개인 PC에서는 다른 프로그램이 넣은 경우가 대부분입니다. 그 프로그램이 <b>무엇을 넣었는지</b>가 중요합니다.</p>
+
+  <h2>무엇이 설정됐는지 확인하기</h2>
+  <ol>
+    <li>주소창에 <code>chrome://policy</code>를 입력합니다.</li>
+    <li>목록의 <b>정책 이름</b>과 <b>값</b>을 봅니다. <b>출처</b>가 '플랫폼'이면 Windows 레지스트리에서 온 것입니다.</li>
+  </ol>
+
+  <h2>정상인 경우와 의심할 경우</h2>
+  <table>
+    <tr><th>정책 예</th><th>누가 주로 넣나</th><th>판단</th></tr>
+    <tr><td><code>ExtensionInstallForcelist</code>에 Adobe·Google 문서 확장</td><td>Adobe Acrobat, Google Drive 설치 프로그램</td><td>대부분 정상</td></tr>
+    <tr><td><code>DefaultNotificationsSetting</code>, <code>URLBlocklist</code></td><td>백신·보안 도구, 광고팝업차단기 '보호 켜기'</td><td>정상(보호용)</td></tr>
+    <tr><td><code>PopupsAllowedForUrls</code>에 모르는 사이트</td><td>광고 프로그램</td><td><b>의심</b> — 그 사이트의 팝업 광고를 열어 두려는 것</td></tr>
+    <tr><td><code>HomepageLocation</code>, <code>RestoreOnStartupURLs</code>, <code>DefaultSearchProvider…</code>에 모르는 주소</td><td>검색 하이재커</td><td><b>의심</b></td></tr>
+    <tr><td><code>ExtensionInstallForcelist</code>에 모르는 확장</td><td>광고 확장 설치 프로그램</td><td><b>의심</b> — 지워도 다시 깔림</td></tr>
+  </table>
+
+  <div class="ad-slot" data-slot=""></div>
+
+  <h2>의심되는 정책 지우기</h2>
+  <div class="note warn">레지스트리를 잘못 고치면 다른 프로그램이 오작동할 수 있습니다. 회사·학교 PC라면 직접 지우지 말고 전산 담당자에게 문의하세요.</div>
+  <ol>
+    <li><kbd>Win</kbd>+<kbd>R</kbd> → <code>regedit</code> 실행.</li>
+    <li>아래 두 위치를 차례로 엽니다.
+      <ul>
+        <li><code>HKEY_CURRENT_USER\Software\Policies\Google\Chrome</code></li>
+        <li><code>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome</code></li>
+      </ul>
+    </li>
+    <li>지우기 전에 해당 키를 오른쪽 클릭 → <b>내보내기</b>로 백업합니다.</li>
+    <li><code>chrome://policy</code>에서 의심한 이름의 값(또는 하위 키)만 삭제합니다.</li>
+    <li>크롬을 완전히 닫았다가 열고 <code>chrome://policy</code>에서 <b>정책 새로고침</b>을 누릅니다.</li>
+  </ol>
+  <p>엣지는 <code>…\Policies\Microsoft\Edge</code>, 웨일은 <code>…\Policies\Naver\Whale</code> 위치입니다.</p>
+
+  <h2>지웠는데 다시 생긴다면</h2>
+  <p>정책을 넣은 프로그램이 아직 PC에 있다는 뜻입니다. <a href="remove-bundled-adware.html">끼워 설치된 광고 프로그램 찾아 지우는 법</a>을 먼저 하세요. <a href="../">광고팝업차단기</a>는 의심 정책만 골라 백업 후 지우고, 그 정책을 넣은 프로그램과 예약 작업도 함께 찾습니다.</p>
+
+  <div class="note ok">광고팝업차단기의 '보호 켜기'를 쓰면 이 문구가 나타나는 것이 정상입니다. 알림 광고와 광고 중계 주소를 막는 정책이며, 메뉴의 <b>보호 끄기</b>로 이 도구가 넣은 정책만 정확히 되돌립니다.</div>
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>© 2026 광고팝업차단기</span><span><a href="./">해결 가이드</a> · <a href="../privacy.html">개인정보처리방침</a></span></div></footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>

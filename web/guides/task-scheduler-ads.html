@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pcsshmphy-code.github.io/popupshield/guides/task-scheduler-ads.html">
+<title>작업 스케줄러에서 광고 창을 여는 예약 작업 찾아 지우는 법 — 광고팝업차단기</title>
+<meta name="description" content="브라우저를 켜지 않았는데도 몇 분·몇 시간마다 광고 사이트가 열린다면 예약 작업이 원인입니다. 작업 스케줄러에서 의심 작업을 구별하는 기준과 안전하게 지우는 순서.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#f0b429" d="M16 2 4 7v8c0 7.5 5.1 13.2 12 15 6.9-1.8 12-7.5 12-15V7L16 2z"/><path fill="#1f3b63" d="M11 15.5l3.5 3.5L21.5 12l1.8 1.8-8.8 8.8-5.3-5.3z"/></svg>
+      광고팝업차단기
+    </a>
+    <nav class="nav"><a href="../">홈</a><a href="./" aria-current="page">해결 가이드</a><a href="../privacy.html" class="hide-sm">개인정보처리방침</a></nav>
+  </div>
+</header>
+
+<main class="wrap narrow">
+<article class="post">
+  <h1>작업 스케줄러에서 광고 창을 여는 예약 작업 찾아 지우는 법</h1>
+  <p class="meta">해결 가이드 · 2026년 12월 갱신</p>
+
+  <p>브라우저를 켜지 않았는데 <b>일정한 간격으로</b> 광고 사이트가 열리거나, <b>컴퓨터를 켜자마자</b> 광고 창이 뜬다면 Windows의 <b>작업 스케줄러</b>에 광고 작업이 등록된 경우가 많습니다. 프로그램을 지운 뒤에도 작업만 남아 계속 실행되기도 합니다.</p>
+
+  <h2>작업 스케줄러 열기</h2>
+  <ol>
+    <li>시작 메뉴에서 <b>작업 스케줄러</b>를 검색해 엽니다(또는 <kbd>Win</kbd>+<kbd>R</kbd> → <code>taskschd.msc</code>).</li>
+    <li>왼쪽에서 <b>작업 스케줄러 라이브러리</b>를 누릅니다. 맨 위 단계에 있는 작업부터 봅니다. Microsoft 작업은 대부분 하위 폴더(<code>Microsoft\Windows</code>)에 있습니다.</li>
+    <li>작업을 하나 고르고 아래쪽 <b>동작</b> 탭과 <b>트리거</b> 탭을 봅니다.</li>
+  </ol>
+
+  <h2>의심할 만한 작업의 특징</h2>
+  <table>
+    <tr><th>어디를 보나</th><th>의심 신호</th></tr>
+    <tr><td>동작 → 프로그램/스크립트</td><td><code>chrome.exe</code>·<code>msedge.exe</code> 뒤에 <code>http://</code> 주소가 붙음 / <code>cmd /c start http…</code> / <code>mshta</code>, <code>wscript</code>, <code>powershell -enc …</code></td></tr>
+    <tr><td>동작 → 경로</td><td><code>C:\Users\사용자\AppData\…</code> 또는 <code>Temp</code> 폴더의 프로그램</td></tr>
+    <tr><td>트리거</td><td>"매 10분마다 반복", "로그온할 때" + 위 동작</td></tr>
+    <tr><td>이름</td><td>의미 없는 글자 조합, 또는 <code>Update</code>·<code>Updater</code>처럼 흔한 이름을 흉내 냄(이름만으로 판단하지 말고 동작을 보세요)</td></tr>
+  </table>
+
+  <div class="note warn"><b>지우면 안 되는 작업</b>: Microsoft, Google 업데이트(<code>GoogleUpdater…</code>), 백신, 프린터, 한글·오피스 업데이트, 금융 보안 프로그램 작업. 제조사를 모르겠으면 지우지 말고 <b>사용 안 함</b>으로만 바꿔 며칠 지켜보세요.</div>
+
+  <div class="ad-slot" data-slot=""></div>
+
+  <h2>안전하게 지우는 순서</h2>
+  <ol>
+    <li>작업을 오른쪽 클릭 → <b>내보내기</b>로 XML 파일을 저장합니다(되돌릴 때 <b>작업 가져오기</b>로 복원).</li>
+    <li>오른쪽 클릭 → <b>사용 안 함</b>을 누릅니다.</li>
+    <li>광고가 멈췄는지 확인한 뒤 <b>삭제</b>합니다.</li>
+    <li>동작에 적힌 프로그램 폴더도 남아 있다면 <a href="remove-bundled-adware.html">광고 프로그램 지우는 법</a>대로 정리합니다.</li>
+  </ol>
+
+  <h2>시작 프로그램도 함께 보세요</h2>
+  <p>작업 관리자(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) → <b>시작 앱</b> 탭에도 같은 프로그램이 등록되어 있을 수 있습니다. 게시자 칸이 비어 있거나 모르는 회사이고, 경로가 <code>AppData</code>라면 <b>사용 안 함</b>으로 바꿉니다.</p>
+
+  <h2>자동으로 하려면</h2>
+  <p><a href="../">광고팝업차단기</a>는 모든 예약 작업의 동작을 읽어 "웹사이트를 자동으로 여는 명령", "인터넷에서 코드를 받아 실행", "사용자 폴더의 스크립트 실행" 같은 패턴을 찾고, 위험 항목만 XML로 백업한 뒤 삭제합니다. 실시간 감시를 켜 두면 새로 생긴 광고 작업을 2분 안에 격리합니다.</p>
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>© 2026 광고팝업차단기</span><span><a href="./">해결 가이드</a> · <a href="../privacy.html">개인정보처리방침</a></span></div></footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>

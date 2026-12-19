@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pcsshmphy-code.github.io/popupshield/guides/chrome-notification-ads.html">
+<title>화면 오른쪽 아래 광고 알림 끄는 법 (크롬·엣지·웨일) — 광고팝업차단기</title>
+<meta name="description" content="화면 오른쪽 아래에 '바이러스 감지', '당첨' 같은 광고 알림이 계속 뜨는 이유는 브라우저 알림을 허용했기 때문입니다. 크롬·엣지·웨일에서 알림 허용 사이트를 지우고 다시 생기지 않게 하는 방법.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#f0b429" d="M16 2 4 7v8c0 7.5 5.1 13.2 12 15 6.9-1.8 12-7.5 12-15V7L16 2z"/><path fill="#1f3b63" d="M11 15.5l3.5 3.5L21.5 12l1.8 1.8-8.8 8.8-5.3-5.3z"/></svg>
+      광고팝업차단기
+    </a>
+    <nav class="nav"><a href="../">홈</a><a href="./" aria-current="page">해결 가이드</a><a href="../privacy.html" class="hide-sm">개인정보처리방침</a></nav>
+  </div>
+</header>
+
+<main class="wrap narrow">
+<article class="post">
+  <h1>화면 오른쪽 아래 광고 알림 끄는 법</h1>
+  <p class="meta">해결 가이드 · 2026년 12월 갱신</p>
+
+  <p>작업 표시줄 위에 "바이러스 5개가 발견되었습니다", "축하합니다! 당첨" 같은 알림이 계속 뜬다면, 대부분 바이러스가 아니라 <b>브라우저 알림 허용</b> 때문입니다. 어느 사이트에서 <b>허용</b>을 한 번 누르면, 그 사이트는 브라우저를 닫아 둔 동안에도 알림을 보낼 수 있습니다.</p>
+
+  <div class="note"><b>알림 위에 작게 적힌 주소를 보세요.</b> 알림 아래쪽에 "Google Chrome · 사이트주소"가 보입니다. 그 주소가 범인입니다.</div>
+
+  <h2>크롬에서 지우기</h2>
+  <ol>
+    <li>주소창에 <code>chrome://settings/content/notifications</code>를 입력합니다.</li>
+    <li><b>알림을 보낼 수 있음</b> 목록에서 모르는 사이트 오른쪽 <b>⋮ → 삭제</b>를 누릅니다.</li>
+    <li>위쪽 기본 동작을 <b>사이트에서 알림을 보낼 수 없음</b>으로 바꾸면 새 요청 자체가 뜨지 않습니다.</li>
+  </ol>
+
+  <h2>엣지에서 지우기</h2>
+  <ol>
+    <li>주소창에 <code>edge://settings/content/notifications</code>를 입력합니다.</li>
+    <li><b>허용</b> 목록에서 모르는 사이트의 <b>⋯ → 제거</b>를 누릅니다.</li>
+    <li><b>보내기 전에 확인</b>을 끄면 새 요청이 뜨지 않습니다.</li>
+  </ol>
+
+  <h2>웨일에서 지우기</h2>
+  <ol>
+    <li>주소창에 <code>whale://settings/content/notifications</code>를 입력합니다.</li>
+    <li>허용 목록에서 모르는 사이트를 삭제합니다.</li>
+  </ol>
+
+  <div class="ad-slot" data-slot=""></div>
+
+  <h2>이런 문구에는 '허용'을 누르지 마세요</h2>
+  <ul>
+    <li>"로봇이 아니면 허용을 클릭하세요"</li>
+    <li>"동영상을 재생하려면 허용을 누르세요"</li>
+    <li>"다운로드하려면 허용을 누르세요"</li>
+    <li>"18세 이상이면 허용을 누르세요"</li>
+  </ul>
+  <p>정상 사이트는 콘텐츠를 보여 주는 조건으로 알림 허용을 요구하지 않습니다.</p>
+
+  <h2>필요한 알림은 남기고 나머지만 막으려면</h2>
+  <p>메일·메신저처럼 꼭 필요한 알림이 있다면, 전체 차단 후 그 사이트만 예외로 허용하면 됩니다. <a href="../">광고팝업차단기</a>의 <b>보호 켜기</b>는 모든 사이트의 알림을 정책으로 막되, 구글·네이버·다음·카카오·MS처럼 이미 허용해 둔 주요 사이트와 <code>notify_allow.txt</code>에 적은 사이트는 그대로 허용합니다.</p>
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>© 2026 광고팝업차단기</span><span><a href="./">해결 가이드</a> · <a href="../privacy.html">개인정보처리방침</a></span></div></footer>
+<script src="../assets/ads.js"></script>
+</body>
+</html>

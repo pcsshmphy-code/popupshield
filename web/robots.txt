@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pcsshmphy-code.github.io/popupshield/sitemap.xml

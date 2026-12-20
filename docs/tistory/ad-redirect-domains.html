@@ -1,0 +1,31 @@
+<p>저절로 열린 광고 탭의 주소를 자세히 보면 광고가 <b>어떤 경로로</b> 왔는지 알 수 있습니다. 광고는 보통 '중계 주소'를 한 번 거쳐 광고주 사이트로 넘어가기 때문입니다.</p>
+
+<h2>Q. 주소 끝의 utm_ 값은 무엇인가요?</h2>
+<p>광고주가 방문 경로를 집계하려고 붙인 꼬리표입니다. 예를 들어 <code>utm_source=mobon</code>이면 모비온 광고 네트워크를 거쳐 들어왔다는 뜻입니다. 꼬리표만으로는 광고가 사이트에서 왔는지 PC 프로그램에서 왔는지 알 수 없습니다.</p>
+
+<h2>Q. 그럼 무엇을 보면 구별되나요?</h2>
+<p>중계 주소 안에 아래 값이 들어 있는지 보세요.</p>
+<ul>
+<li><code>domain=</code> 뒤에 <b>내가 보던 사이트 주소</b></li>
+<li><code>browser=</code> 뒤에 <b>브라우저 종류</b></li>
+<li><code>guid=</code> 뒤에 <b>설치 식별값</b></li>
+</ul>
+<p>예: <code>…/ad/cpc_open.php?domain=…&amp;browser=chrome&amp;guid=…</code><br>
+웹사이트는 내가 다른 탭에서 무엇을 보는지 알 수 없습니다. 그런데 주소에 그 정보가 들어 있다면, <b>PC에 설치된 프로그램이 연 광고</b>라는 강한 증거입니다.</p>
+
+<h2>방문 기록으로 확인하는 법</h2>
+<ol>
+<li><kbd>Ctrl</kbd>+<kbd>H</kbd>로 방문 기록을 엽니다.</li>
+<li>검색 칸에 <code>cpc_open</code>, <code>icover</code>, <code>servlet/drc</code>를 차례로 넣어 봅니다.</li>
+<li>내가 PC를 쓰지 않은 시각에도 기록이 많다면 광고 프로그램을 의심합니다.</li>
+</ol>
+
+<div style="background:#fff8e6;border-left:4px solid #e3a400;padding:12px 14px;margin:18px 0;"><b>응급처치.</b> 중계 주소를 막으면 광고 탭이 열려도 광고 사이트까지 가지 못합니다. 하지만 중계 주소는 바뀔 수 있으니, 원인 프로그램을 지우는 것이 먼저입니다.</div>
+
+<p style="background:#f4f7fb;border:1px solid #dbe3ee;border-radius:8px;padding:14px 16px;margin:18px 0;">더 자세한 설명(표·예시 포함)은 <a href="https://popupshield.blogspot.com/2026/12/blog-post_435.html">이 글의 자세한 버전</a>에 정리해 두었습니다.</p>
+<div style="background:#14284b;color:#fff;padding:16px 18px;border-radius:10px;margin:22px 0 6px;">
+<b>광고팝업차단기 (무료 · Windows)</b><br>
+위에서 설명한 항목을 한 번에 검사하고, 백업한 뒤 치료합니다. 설치가 필요 없고 기록을 밖으로 보내지 않습니다.<br><br>
+<a href="https://github.com/pcsshmphy-code/popupshield/releases/latest" style="display:inline-block;background:#f5b301;color:#14284b;font-weight:bold;padding:8px 14px;border-radius:8px;text-decoration:none;">무료 다운로드</a>
+&nbsp;<a href="https://pcsshmphy-code.github.io/popupshield/" style="color:#cfe0ff;">사용 방법</a>
+</div>

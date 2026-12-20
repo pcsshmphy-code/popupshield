@@ -1,0 +1,30 @@
+<p>회사나 학교 PC도 아닌데 크롬에 <b>"조직에서 관리하는 브라우저입니다"</b>가 보이면 놀랄 수 있습니다. 이 문구는 PC에 크롬 정책이 하나라도 있으면 나타납니다. 중요한 것은 <b>어떤 정책이 들어 있는지</b>입니다.</p>
+
+<h2>1단계. 무엇이 들어 있는지 보기</h2>
+<p>주소창에 <code>chrome://policy</code>를 입력하면 정책 이름과 값이 나옵니다.</p>
+
+<h2>2단계. 괜찮은 것과 수상한 것 구분하기</h2>
+<ul>
+<li><b>대체로 정상</b>: Adobe·Google 문서 확장 자동 설치, 백신이나 보안 도구가 넣은 알림 차단·주소 차단</li>
+<li><b>의심</b>: <code>PopupsAllowedForUrls</code>에 모르는 사이트(팝업 광고를 열어 두려는 것)</li>
+<li><b>의심</b>: 시작 페이지·검색 관련 정책에 모르는 주소</li>
+<li><b>의심</b>: <code>ExtensionInstallForcelist</code>에 모르는 확장(지워도 다시 깔림)</li>
+</ul>
+
+<h2>3단계. 수상한 정책 지우기</h2>
+<ol>
+<li><kbd>Win</kbd>+<kbd>R</kbd> → <code>regedit</code></li>
+<li><code>HKEY_CURRENT_USER\Software\Policies\Google\Chrome</code>과 <code>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome</code>을 엽니다.</li>
+<li>지우기 전에 키를 오른쪽 클릭 → <b>내보내기</b>로 백업합니다.</li>
+<li>수상한 값만 삭제하고, 크롬을 다시 연 뒤 <code>chrome://policy</code>에서 '정책 새로고침'을 누릅니다.</li>
+</ol>
+
+<div style="background:#fff8e6;border-left:4px solid #e3a400;padding:12px 14px;margin:18px 0;"><b>주의.</b> 회사·학교 PC라면 직접 지우지 말고 전산 담당자에게 물어보세요. 지웠는데 다시 생긴다면 정책을 넣는 프로그램이 아직 남아 있는 것이니 그 프로그램부터 찾아야 합니다.</div>
+
+<p style="background:#f4f7fb;border:1px solid #dbe3ee;border-radius:8px;padding:14px 16px;margin:18px 0;">더 자세한 설명(표·예시 포함)은 <a href="https://popupshield.blogspot.com/2026/12/blog-post_448.html">이 글의 자세한 버전</a>에 정리해 두었습니다.</p>
+<div style="background:#14284b;color:#fff;padding:16px 18px;border-radius:10px;margin:22px 0 6px;">
+<b>광고팝업차단기 (무료 · Windows)</b><br>
+위에서 설명한 항목을 한 번에 검사하고, 백업한 뒤 치료합니다. 설치가 필요 없고 기록을 밖으로 보내지 않습니다.<br><br>
+<a href="https://github.com/pcsshmphy-code/popupshield/releases/latest" style="display:inline-block;background:#f5b301;color:#14284b;font-weight:bold;padding:8px 14px;border-radius:8px;text-decoration:none;">무료 다운로드</a>
+&nbsp;<a href="https://pcsshmphy-code.github.io/popupshield/" style="color:#cfe0ff;">사용 방법</a>
+</div>

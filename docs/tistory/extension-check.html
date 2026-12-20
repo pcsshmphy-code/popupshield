@@ -1,0 +1,29 @@
+<p>모든 사이트에 같은 배너가 보이거나 검색 결과에 낯선 쇼핑 링크가 끼어든다면, 확장 프로그램이 페이지를 고치고 있을 수 있습니다. 처음엔 멀쩡하던 확장이 주인이 바뀐 뒤 광고를 넣기 시작하는 일도 있습니다.</p>
+
+<h2>1단계. 시크릿 창으로 비교</h2>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>로 시크릿 창을 열어 같은 사이트를 봅니다. 시크릿 창에서는 확장이 기본으로 꺼지므로, 여기서 광고가 없으면 확장이 원인입니다.</p>
+
+<h2>2단계. 확장 목록 열기</h2>
+<p>주소창에 <code>chrome://extensions</code>를 입력하고 각 확장의 '세부정보'를 엽니다.</p>
+
+<h2>3단계. 위험 신호 찾기</h2>
+<ul>
+<li>"모든 웹사이트의 데이터 읽기 및 변경" 권한인데 광고 차단·번역처럼 꼭 필요한 확장이 아님</li>
+<li>'관리자가 설치함' 표시가 있거나 삭제 버튼이 없음</li>
+<li>웹 스토어가 아닌 곳에서 설치됨</li>
+<li>설치한 기억이 없음, '쿠폰·최저가', '이미지 다운로더', 'PDF 변환' 같은 이름</li>
+</ul>
+
+<h2>4단계. 하나씩 꺼 보기</h2>
+<p>의심 확장의 스위치를 끄고 광고가 사라지는지 봅니다. 사라지면 그 확장이 범인이니 <b>삭제</b>합니다.</p>
+
+<h2>5단계. 다시 깔린다면 정책 확인</h2>
+<p>지워도 다시 생기면 다른 프로그램이 강제로 설치하는 것입니다. <code>chrome://policy</code>에서 <code>ExtensionInstallForcelist</code>를 확인하세요.</p>
+
+<p style="background:#f4f7fb;border:1px solid #dbe3ee;border-radius:8px;padding:14px 16px;margin:18px 0;">더 자세한 설명(표·예시 포함)은 <a href="https://popupshield.blogspot.com/2026/12/blog-post_743.html">이 글의 자세한 버전</a>에 정리해 두었습니다.</p>
+<div style="background:#14284b;color:#fff;padding:16px 18px;border-radius:10px;margin:22px 0 6px;">
+<b>광고팝업차단기 (무료 · Windows)</b><br>
+위에서 설명한 항목을 한 번에 검사하고, 백업한 뒤 치료합니다. 설치가 필요 없고 기록을 밖으로 보내지 않습니다.<br><br>
+<a href="https://github.com/pcsshmphy-code/popupshield/releases/latest" style="display:inline-block;background:#f5b301;color:#14284b;font-weight:bold;padding:8px 14px;border-radius:8px;text-decoration:none;">무료 다운로드</a>
+&nbsp;<a href="https://pcsshmphy-code.github.io/popupshield/" style="color:#cfe0ff;">사용 방법</a>
+</div>

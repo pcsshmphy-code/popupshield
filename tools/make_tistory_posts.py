@@ -44,13 +44,13 @@ post('ad-popup-causes', '광고 창이 계속 뜰 때 원인부터 찾는 체크
 </ul>
 
 <h2>질문 4. 브라우저를 켜지도 않았는데 광고가 열리나요?</h2>
-<p>프로그램은 지웠어도 <b>작업 스케줄러의 예약 작업</b>이나 <b>시작 앱</b>이 남은 경우입니다. 작업 관리자(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) → 시작 앱 탭부터 보세요.</p>
+<p>프로그램은 지웠어도 <b>작업 스케줄러의 예약 작업</b>이나 <b>시작 앱</b>이 남은 경우입니다. 작업 관리자(<b>Ctrl</b>+<b>Shift</b>+<b>Esc</b>) → 시작 앱 탭부터 보세요.</p>
 
 <h2>질문 5. 크롬을 켜면 항상 이상한 페이지가 먼저 뜨나요?</h2>
 <p>시작 페이지 설정, 크롬 바로가기, 또는 크롬 정책이 바뀐 것입니다. 주소창에 <code>chrome://policy</code>를 입력해 직접 넣은 적 없는 항목이 있는지 확인하세요.</p>
 
 <h2>질문 6. 모든 사이트에 같은 광고가 덧붙어 보이나요?</h2>
-<p><b>확장 프로그램</b>을 의심하세요. 시크릿 창(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>)에서는 광고가 안 보인다면 거의 확실합니다.</p>
+<p><b>확장 프로그램</b>을 의심하세요. 시크릿 창(<b>Ctrl</b>+<b>Shift</b>+<b>N</b>)에서는 광고가 안 보인다면 거의 확실합니다.</p>
 
 <div style="{TIP}"><b>팁.</b> 광고 탭이 열리는 순간 주소창을 보면 <code>/ad/cpc_open.php</code> 같은 중계 주소가 잠깐 지나갑니다. 이런 주소가 보이면 3번(광고 프로그램) 쪽입니다.</div>
 ''')
@@ -110,7 +110,7 @@ post('task-scheduler-ads', '부팅할 때마다 광고 사이트가 열린다면
 <p>컴퓨터를 켜자마자, 또는 10분·30분마다 같은 광고 사이트가 열린다면 Windows <b>작업 스케줄러</b>에 광고를 여는 예약 작업이 들어 있을 가능성이 큽니다. 광고 프로그램을 지운 뒤에도 이 작업만 남아 있는 경우가 흔합니다.</p>
 
 <h2>Q. 작업 스케줄러는 어디 있나요?</h2>
-<p>시작 메뉴에서 "작업 스케줄러"를 검색하거나, <kbd>Win</kbd>+<kbd>R</kbd> → <code>taskschd.msc</code>를 입력합니다. 왼쪽의 <b>작업 스케줄러 라이브러리</b>를 누르면 목록이 나옵니다.</p>
+<p>시작 메뉴에서 "작업 스케줄러"를 검색하거나, <b>Win</b>+<b>R</b> → <code>taskschd.msc</code>를 입력합니다. 왼쪽의 <b>작업 스케줄러 라이브러리</b>를 누르면 목록이 나옵니다.</p>
 
 <h2>Q. 어떤 작업이 수상한가요?</h2>
 <p>이름보다 <b>'동작' 탭</b>을 보세요. 이름은 Update처럼 평범하게 지을 수 있지만, 하는 일은 숨기기 어렵습니다.</p>
@@ -166,7 +166,7 @@ post('managed-by-organization', '개인 PC인데 "조직에서 관리" 문구가
 
 <h2>3단계. 수상한 정책 지우기</h2>
 <ol>
-<li><kbd>Win</kbd>+<kbd>R</kbd> → <code>regedit</code></li>
+<li><b>Win</b>+<b>R</b> → <code>regedit</code></li>
 <li><code>HKEY_CURRENT_USER\\Software\\Policies\\Google\\Chrome</code>과 <code>HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Google\\Chrome</code>을 엽니다.</li>
 <li>지우기 전에 키를 오른쪽 클릭 → <b>내보내기</b>로 백업합니다.</li>
 <li>수상한 값만 삭제하고, 크롬을 다시 연 뒤 <code>chrome://policy</code>에서 '정책 새로고침'을 누릅니다.</li>
@@ -179,7 +179,7 @@ post('extension-check', '크롬 확장 프로그램이 광고를 넣는지 확�
 <p>모든 사이트에 같은 배너가 보이거나 검색 결과에 낯선 쇼핑 링크가 끼어든다면, 확장 프로그램이 페이지를 고치고 있을 수 있습니다. 처음엔 멀쩡하던 확장이 주인이 바뀐 뒤 광고를 넣기 시작하는 일도 있습니다.</p>
 
 <h2>1단계. 시크릿 창으로 비교</h2>
-<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>로 시크릿 창을 열어 같은 사이트를 봅니다. 시크릿 창에서는 확장이 기본으로 꺼지므로, 여기서 광고가 없으면 확장이 원인입니다.</p>
+<p><b>Ctrl</b>+<b>Shift</b>+<b>N</b>로 시크릿 창을 열어 같은 사이트를 봅니다. 시크릿 창에서는 확장이 기본으로 꺼지므로, 여기서 광고가 없으면 확장이 원인입니다.</p>
 
 <h2>2단계. 확장 목록 열기</h2>
 <p>주소창에 <code>chrome://extensions</code>를 입력하고 각 확장의 '세부정보'를 엽니다.</p>
@@ -217,7 +217,7 @@ post('ad-redirect-domains', '광고 창 주소에 utm_source가 보인다면: �
 
 <h2>방문 기록으로 확인하는 법</h2>
 <ol>
-<li><kbd>Ctrl</kbd>+<kbd>H</kbd>로 방문 기록을 엽니다.</li>
+<li><b>Ctrl</b>+<b>H</b>로 방문 기록을 엽니다.</li>
 <li>검색 칸에 <code>cpc_open</code>, <code>icover</code>, <code>servlet/drc</code>를 차례로 넣어 봅니다.</li>
 <li>내가 PC를 쓰지 않은 시각에도 기록이 많다면 광고 프로그램을 의심합니다.</li>
 </ol>

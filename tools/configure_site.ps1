@@ -51,11 +51,14 @@ function Get-PageUrl($file) {
 }
 
 # 1) 도메인: 표준 주소(canonical)·og:url, robots.txt, sitemap.xml 새로 쓰기
+$offsite = @()
 if ($Domain) {
     foreach ($p in $pages) {
         $t = Read-Text $p.FullName; $u = Get-PageUrl $p
         $tag = "<link rel=`"canonical`" href=`"$u`">"
-        if ($t -match '<link rel="canonical"[^>]*>') { $n = $t -replace '<link rel="canonical"[^>]*>', $tag }
+        # 원문이 블로그 등 다른 곳에 있다고 표시한 글(canonical이 다른 사이트)은 건드리지 않음
+        if ($t -match '<link rel="canonical" href="https?://(?!' + [regex]::Escape($Domain) + ')[^"]*">') { $offsite += $p.FullName; $n = $t }
+        elseif ($t -match '<link rel="canonical"[^>]*>') { $n = $t -replace '<link rel="canonical"[^>]*>', $tag }
         else { $n = $t -replace '(<meta name="viewport"[^>]*>)', "`$1`n$tag" }
         if ($n -match '<meta property="og:url"[^>]*>') { $n = $n -replace '<meta property="og:url"[^>]*>', "<meta property=`"og:url`" content=`"$u`">" }
         elseif ($n -match '<meta property="og:type"') { $n = $n -replace '(<meta property="og:type"[^>]*>)', "`$1`n<meta property=`"og:url`" content=`"$u`">`n<meta property=`"og:image`" content=`"https://$Domain/assets/icon-256.png`">" }
@@ -63,7 +66,7 @@ if ($Domain) {
     }
     Save-Text (Join-Path $web 'robots.txt') "User-agent: *`nAllow: /`nSitemap: https://$Domain/sitemap.xml`n"
     $today = Get-Date -Format 'yyyy-MM-dd'
-    $urls = $pages | Sort-Object { (Get-PageUrl $_).Length }, FullName | ForEach-Object { "  <url><loc>$(Get-PageUrl $_)</loc><lastmod>$today</lastmod></url>" }
+    $urls = $pages | Where-Object { $offsite -notcontains $_.FullName } | Sort-Object { (Get-PageUrl $_).Length }, FullName | ForEach-Object { "  <url><loc>$(Get-PageUrl $_)</loc><lastmod>$today</lastmod></url>" }
     Save-Text (Join-Path $web 'sitemap.xml') ("<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n" + ($urls -join "`n") + "`n</urlset>`n")
     $changed += 'robots.txt', 'sitemap.xml'
 }

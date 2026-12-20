@@ -23,6 +23,8 @@ CELL = 'border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:
 TH = CELL + 'background:#f0f2f5;'
 CODE = 'background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;'
 KBD = 'border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;'
+# 실제 게시된 주소가 슬러그와 다른 글(블로거가 첫 게시 때 정한 주소를 바꾸지 못함)
+ACTUAL = {'ad-popup-causes': 'blog-post', 'chrome-notification-ads': 'achrome-notification-ads', 'remove-bundled-adware': 'blog-post_19', 'task-scheduler-ads': 'blog-post_310', 'homepage-hijack': 'blog-post_800', 'managed-by-organization': 'blog-post_448', 'extension-check': 'blog-post_743', 'ad-redirect-domains': 'blog-post_435', 'hosts-file': 'hosts', 'avoid-bundled-install': 'blog-post_471'}
 posts = []
 for slug in ORDER:
     src = open(os.path.join(G, slug + '.html'), encoding='utf-8').read()
@@ -40,7 +42,7 @@ for slug in ORDER:
         if h in ('../', './', ''): return f'href="{SITE}"' if h == '../' else 'href="/"'
         if h == '../privacy.html': return f'href="{SITE}privacy.html"'
         mm = re.match(r'([a-z0-9\-]+)\.html(#.*)?$', h)
-        if mm and mm.group(1) in ORDER: return f'href="{BLOG}{mm.group(1)}.html{mm.group(2) or ""}"'
+        if mm and mm.group(1) in ORDER: return f'href="{BLOG}{ACTUAL.get(mm.group(1), mm.group(1))}.html{mm.group(2) or ""}"'
         raise SystemExit(f'unknown link {h} in {slug}')
     body = re.sub(r'href="([^"]*)"', link, body)
     left = re.findall(r'class="[^"]*"', body)

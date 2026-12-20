@@ -1,0 +1,45 @@
+<p>크롬 메뉴나 설정 화면에 <b>"조직에서 관리하는 브라우저입니다"</b>가 보이면, 이 PC에 크롬 <b>정책</b>이 하나 이상 설정되어 있다는 뜻입니다. 정책은 원래 회사·학교가 PC를 일괄 관리하려고 쓰는 기능인데, 개인 PC에서는 다른 프로그램이 넣은 경우가 대부분입니다. 그 프로그램이 <b>무엇을 넣었는지</b>가 중요합니다.</p>
+
+  <h2>무엇이 설정됐는지 확인하기</h2>
+  <ol>
+    <li>주소창에 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://policy</code>를 입력합니다.</li>
+    <li>목록의 <b>정책 이름</b>과 <b>값</b>을 봅니다. <b>출처</b>가 '플랫폼'이면 Windows 레지스트리에서 온 것입니다.</li>
+  </ol>
+
+  <h2>정상인 경우와 의심할 경우</h2>
+  <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+    <tr><th style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;background:#f0f2f5;">정책 예</th><th style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;background:#f0f2f5;">누가 주로 넣나</th><th style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;background:#f0f2f5;">판단</th></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">ExtensionInstallForcelist</code>에 Adobe·Google 문서 확장</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">Adobe Acrobat, Google Drive 설치 프로그램</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">대부분 정상</td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">DefaultNotificationsSetting</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">URLBlocklist</code></td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">백신·보안 도구, 광고팝업차단기 '보호 켜기'</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">정상(보호용)</td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">PopupsAllowedForUrls</code>에 모르는 사이트</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">광고 프로그램</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><b>의심</b> — 그 사이트의 팝업 광고를 열어 두려는 것</td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">HomepageLocation</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">RestoreOnStartupURLs</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">DefaultSearchProvider…</code>에 모르는 주소</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">검색 하이재커</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><b>의심</b></td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">ExtensionInstallForcelist</code>에 모르는 확장</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">광고 확장 설치 프로그램</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><b>의심</b> — 지워도 다시 깔림</td></tr>
+  </table>
+
+  <h2>의심되는 정책 지우기</h2>
+  <div style="background:#fff6e5;border-left:4px solid #e39b00;padding:12px 16px;margin:16px 0;border-radius:6px;">레지스트리를 잘못 고치면 다른 프로그램이 오작동할 수 있습니다. 회사·학교 PC라면 직접 지우지 말고 전산 담당자에게 문의하세요.</div>
+  <ol>
+    <li><kbd style="border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;">Win</kbd>+<kbd style="border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;">R</kbd> → <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">regedit</code> 실행.</li>
+    <li>아래 두 위치를 차례로 엽니다.
+      <ul>
+        <li><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">HKEY_CURRENT_USER\Software\Policies\Google\Chrome</code></li>
+        <li><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome</code></li>
+      </ul>
+    </li>
+    <li>지우기 전에 해당 키를 오른쪽 클릭 → <b>내보내기</b>로 백업합니다.</li>
+    <li><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://policy</code>에서 의심한 이름의 값(또는 하위 키)만 삭제합니다.</li>
+    <li>크롬을 완전히 닫았다가 열고 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://policy</code>에서 <b>정책 새로고침</b>을 누릅니다.</li>
+  </ol>
+  <p>엣지는 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">…\Policies\Microsoft\Edge</code>, 웨일은 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">…\Policies\Naver\Whale</code> 위치입니다.</p>
+
+  <h2>지웠는데 다시 생긴다면</h2>
+  <p>정책을 넣은 프로그램이 아직 PC에 있다는 뜻입니다. <a href="https://popupshield.blogspot.com/2026/12/remove-bundled-adware.html">끼워 설치된 광고 프로그램 찾아 지우는 법</a>을 먼저 하세요. <a href="https://pcsshmphy-code.github.io/popupshield/">광고팝업차단기</a>는 의심 정책만 골라 백업 후 지우고, 그 정책을 넣은 프로그램과 예약 작업도 함께 찾습니다.</p>
+
+  <div style="background:#eaf8ef;border-left:4px solid #1f9d55;padding:12px 16px;margin:16px 0;border-radius:6px;">광고팝업차단기의 '보호 켜기'를 쓰면 이 문구가 나타나는 것이 정상입니다. 알림 광고와 광고 중계 주소를 막는 정책이며, 메뉴의 <b>보호 끄기</b>로 이 도구가 넣은 정책만 정확히 되돌립니다.</div>
+
+<div style="background:#14284b;color:#fff;padding:18px 20px;margin:28px 0 8px;border-radius:10px;">
+<b style="font-size:1.1em;">광고팝업차단기 — 무료 Windows 도구</b><br>
+광고 창을 띄우는 프로그램·알림·예약 작업·바로가기 변조를 한 번에 검사하고, 백업한 뒤 치료합니다. 설치가 필요 없고 기록을 밖으로 보내지 않습니다.<br><br>
+<a href="https://github.com/pcsshmphy-code/popupshield/releases/latest" style="display:inline-block;background:#f5b301;color:#14284b;font-weight:bold;padding:9px 16px;border-radius:8px;text-decoration:none;">무료 다운로드</a>
+&nbsp;<a href="https://pcsshmphy-code.github.io/popupshield/" style="color:#cfe0ff;">사용 방법 보기</a>
+</div>

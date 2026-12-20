@@ -1,0 +1,48 @@
+<p>"설치한 적이 없는데 날씨·온도 프로그램이 있다", "보고 있던 사이트와 관련된 광고 탭이 자꾸 열린다"면 무료 프로그램을 설치할 때 함께 깔린 <b>광고 표시 프로그램</b>을 의심해 볼 만합니다. 이런 프로그램은 설치 화면에서 '동의'를 받은 형태라 백신이 바이러스로 분류하지 않는 경우가 많습니다.</p>
+
+  <h2>이런 특징이 있습니다</h2>
+  <ul>
+    <li>설치 위치가 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">C:\Program Files</code>가 아니라 사용자 폴더(<code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">AppData\Local</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">AppData\Roaming</code>)입니다.</li>
+    <li>컴퓨터를 켤 때마다 실행되도록 <b>시작 프로그램</b>이나 <b>작업 스케줄러</b>에 등록됩니다.</li>
+    <li>같은 날 같은 시각에 여러 개가 한꺼번에 설치되어 있습니다(묶음 설치의 흔적).</li>
+    <li>광고 탭이 열릴 때 주소창에 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">/ad/cpc_open.php</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">icover_page.php</code> 같은 중계 주소가 잠깐 보입니다.</li>
+  </ul>
+
+  <h2>실제 사례</h2>
+  <p>광고 창 문의를 받은 PC 한 대에서 실제로 확인된 구성입니다. 같은 이름이라도 버전에 따라 동작이 다를 수 있으므로, <b>설치한 기억이 없고 아래 특징이 맞을 때</b> 제거를 고려하세요.</p>
+  <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+    <tr><th style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;background:#f0f2f5;">프로그램(서명 정보)</th><th style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;background:#f0f2f5;">설치 위치</th><th style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;background:#f0f2f5;">자동 실행 방식</th></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">Temperature Indicator (GOODMAKERS)</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">AppData\Local\TemperatureIndicator</code></td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">시작 프로그램 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">weaping</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">weapingU</code></td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">WeDrop / Wedrop Find (Social Friends Corp)</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">AppData\Roaming\WeDrop</code></td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">작업 스케줄러 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">Wedrop Find</code></td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">iGuard (Adon Corp.)</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;"><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">AppData\Roaming\iGuard</code></td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">작업 스케줄러 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">iGuard Update …</code></td></tr>
+  </table>
+  <p>이 PC에서는 앞의 두 프로그램이 같은 날 같은 분에 설치되어 있었고, 크롬에 특정 사이트의 팝업을 강제로 허용하는 정책도 함께 들어 있었습니다.</p>
+
+  <h2>직접 지우는 순서</h2>
+  <ol>
+    <li><b>설정 → 앱 → 설치된 앱</b>에서 정렬을 <b>설치 날짜</b>로 바꾸고, 기억에 없는 프로그램을 <b>제거</b>합니다. 제거 화면에서 "다른 프로그램도 설치" 같은 체크가 나오면 해제합니다.</li>
+    <li><kbd style="border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;">Ctrl</kbd>+<kbd style="border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;">Shift</kbd>+<kbd style="border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;">Esc</kbd>(작업 관리자) → <b>시작 앱</b>에서 남은 항목을 <b>사용 안 함</b>으로 바꿉니다.</li>
+    <li>시작 메뉴에서 <b>작업 스케줄러</b>를 열어, 지운 프로그램 이름이 들어간 작업을 삭제합니다.</li>
+    <li>파일 탐색기 주소창에 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">%LOCALAPPDATA%</code>와 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">%APPDATA%</code>를 차례로 입력해, 지운 프로그램의 폴더가 남아 있으면 삭제합니다. "사용 중" 메시지가 나오면 재부팅 후 다시 지웁니다.</li>
+    <li>주소창에 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://policy</code>를 입력해, 직접 설정한 적 없는 팝업 허용·시작 페이지 정책이 있는지 확인합니다.</li>
+  </ol>
+
+  <div style="background:#fff6e5;border-left:4px solid #e39b00;padding:12px 16px;margin:16px 0;border-radius:6px;">은행·공공기관 보안 프로그램(공동인증서, 키보드 보안, 방화벽 등)도 사용자 폴더나 시작 프로그램에 등록되어 있습니다. <b>이름을 모르는 프로그램이라고 모두 지우지는 마세요.</b> 제조사가 금융·보안 회사라면 그대로 두는 것이 안전합니다.</div>
+
+  <h2>다시 깔리지 않게 하려면</h2>
+  <ul>
+    <li>무료 프로그램은 <b>제작사 공식 사이트</b>에서 받고, 설치 화면에서 <b>사용자 지정 설치</b>를 골라 추가 프로그램 체크를 해제합니다.</li>
+    <li><b>Windows 보안 → 앱 및 브라우저 컨트롤 → 평판 기반 보호 → 잠재적으로 원치 않는 앱 차단</b>을 켭니다. 광고형 앱 설치를 Windows가 막아 줍니다.</li>
+  </ul>
+
+  <h2>자동으로 하려면</h2>
+  <p><a href="https://pcsshmphy-code.github.io/popupshield/">광고팝업차단기</a>는 설치 목록·시작 프로그램·예약 작업·설치 폴더·실행 중인 프로세스를 한 묶음으로 찾아 <b>종료 → 자동 실행 삭제 → 폴더 격리</b>를 한 번에 하고, 모든 변경을 백업해 되돌릴 수 있게 합니다. 실시간 감시를 켜 두면 다시 설치되었을 때 자동으로 격리합니다.</p>
+
+  <p style="font-size:.85rem;color:#5b6475">이 글의 사례는 특정 PC에서 관찰한 설치 위치와 자동 실행 방식을 적은 것이며, 해당 소프트웨어 전체를 평가하는 내용이 아닙니다. 정정이 필요한 내용은 사이트 하단의 연락처로 알려 주세요.</p>
+
+<div style="background:#14284b;color:#fff;padding:18px 20px;margin:28px 0 8px;border-radius:10px;">
+<b style="font-size:1.1em;">광고팝업차단기 — 무료 Windows 도구</b><br>
+광고 창을 띄우는 프로그램·알림·예약 작업·바로가기 변조를 한 번에 검사하고, 백업한 뒤 치료합니다. 설치가 필요 없고 기록을 밖으로 보내지 않습니다.<br><br>
+<a href="https://github.com/pcsshmphy-code/popupshield/releases/latest" style="display:inline-block;background:#f5b301;color:#14284b;font-weight:bold;padding:9px 16px;border-radius:8px;text-decoration:none;">무료 다운로드</a>
+&nbsp;<a href="https://pcsshmphy-code.github.io/popupshield/" style="color:#cfe0ff;">사용 방법 보기</a>
+</div>

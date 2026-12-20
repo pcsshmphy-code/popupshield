@@ -1,0 +1,67 @@
+<p>가만히 있는데 새 탭에 게임·쇼핑·학원 광고가 열리거나, 화면 오른쪽 아래에 "바이러스가 발견되었습니다" 같은 알림이 계속 뜬다면 원인은 크게 여섯 가지입니다. 원인마다 해결 방법이 다르므로 <b>먼저 어떤 종류인지 구별</b>하는 것이 가장 빠릅니다.</p>
+
+  <div style="background:#f6f7f9;border:1px solid #e2e5ea;padding:12px 16px;margin:16px 0;border-radius:6px;"><b>목차</b>
+    <ol>
+      <li><a href="#q">1분 구별법</a></li>
+      <li><a href="#c1">사이트에 붙은 광고</a></li>
+      <li><a href="#c2">브라우저 알림(푸시) 허용</a></li>
+      <li><a href="#c3">끼워 설치된 광고 프로그램</a></li>
+      <li><a href="#c4">예약 작업·시작 프로그램</a></li>
+      <li><a href="#c5">바로가기·브라우저 정책 변조</a></li>
+      <li><a href="#c6">확장 프로그램</a></li>
+    </ol>
+  </div>
+
+  <h2 id="q">1분 구별법</h2>
+  <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+    <tr><th style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;background:#f0f2f5;">이럴 때</th><th style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;background:#f0f2f5;">가장 유력한 원인</th></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">특정 사이트에서 아무 곳이나 처음 클릭할 때만 새 탭이 열림</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">사이트에 붙은 광고</td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">화면 오른쪽 아래(작업 표시줄 위)에 알림 형태로 뜸</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">브라우저 알림 허용</td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">나라장터·쇼핑몰 등 <b>내가 보던 사이트와 관련된</b> 광고 탭이 저절로 열림</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">끼워 설치된 광고 프로그램</td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">브라우저를 안 켰는데도 일정 시간마다, 또는 부팅 직후 광고가 열림</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">예약 작업·시작 프로그램</td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">크롬 아이콘으로 열면 항상 이상한 시작 페이지가 열림</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">바로가기·정책 변조</td></tr>
+    <tr><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">검색 결과·모든 페이지에 광고가 덧붙어 보임</td><td style="border:1px solid #d9dde3;padding:8px 10px;vertical-align:top;text-align:left;">확장 프로그램</td></tr>
+  </table>
+
+  <div style="background:#eef4ff;border-left:4px solid #2f6fdf;padding:12px 16px;margin:16px 0;border-radius:6px;"><b>주소창을 보세요.</b> 광고 탭이 열리는 순간 주소창에 광고 중계 주소(예: <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">mediacategory.com/servlet/drc</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">/ad/cpc_open.php</code>)가 잠깐 보였다가 광고 사이트로 바뀝니다. 주소 끝의 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">utm_source=</code> 값은 어느 광고 네트워크를 거쳤는지를 알려 줍니다. 자세한 내용은 <a href="https://popupshield.blogspot.com/2026/12/ad-redirect-domains.html">광고 중계 주소 가이드</a>를 보세요.</div>
+
+  <h2 id="c1">1. 사이트에 붙은 광고</h2>
+  <p>무료 영상·웹툰·커뮤니티 사이트 중에는 첫 클릭 때 광고 탭을 여는(팝언더) 광고를 붙인 곳이 있습니다. PC 문제가 아니므로 치료할 것은 없습니다.</p>
+  <ul>
+    <li>해당 사이트를 쓰지 않는 것이 가장 확실합니다.</li>
+    <li>광고 차단 확장(uBlock Origin Lite, AdGuard 등)을 설치하면 대부분 막힙니다.</li>
+  </ul>
+
+  <h2 id="c2">2. 브라우저 알림(푸시) 허용</h2>
+  <p>"로봇이 아니면 허용을 누르세요", "동영상을 보려면 허용" 같은 문구에 속아 <b>허용</b>을 누르면 그 사이트가 언제든 알림을 보낼 수 있게 됩니다. 화면 구석 광고의 가장 흔한 원인입니다. 자세한 해결 방법은 <a href="https://popupshield.blogspot.com/2026/12/chrome-notification-ads.html">알림 광고 끄는 법</a>에 정리했습니다.</p>
+
+  <h2 id="c3">3. 끼워 설치된 광고 프로그램</h2>
+  <p>무료 프로그램 설치 화면의 "추가 프로그램도 설치" 체크를 놓치면 날씨·온도 표시, 바탕화면 도우미, 검색 도우미 같은 프로그램이 함께 깔립니다. 이 중 일부는 브라우저 주소나 방문 기록을 읽어 <b>지금 보는 사이트에 맞춘 광고 탭</b>을 엽니다. 정식 서명이 있고 설치에 '동의'한 형태라 백신이 잘 잡지 않습니다.</p>
+  <ul>
+    <li><b>설정 → 앱 → 설치된 앱</b>에서 설치일 순으로 정렬해, 설치한 기억이 없는 프로그램을 찾아 제거합니다.</li>
+    <li>제거 후에도 남는 시작 항목·예약 작업은 아래 4번을 확인합니다.</li>
+  </ul>
+  <p>자세한 방법: <a href="https://popupshield.blogspot.com/2026/12/remove-bundled-adware.html">끼워 설치된 광고 프로그램 찾아 지우는 법</a></p>
+
+  <h2 id="c4">4. 예약 작업·시작 프로그램</h2>
+  <p>광고 프로그램은 다시 실행되기 위해 <b>작업 스케줄러</b>나 <b>시작 프로그램</b>에 자신을 등록합니다.</p>
+  <ol>
+    <li><kbd style="border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;">Ctrl</kbd>+<kbd style="border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;">Shift</kbd>+<kbd style="border:1px solid #c9ced6;border-bottom-width:2px;padding:0 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.9em;">Esc</kbd> → <b>시작 앱</b> 탭에서 모르는 항목을 <b>사용 안 함</b>으로 바꿉니다.</li>
+    <li>시작 메뉴에서 "작업 스케줄러"를 열고 <b>작업 스케줄러 라이브러리</b>에서 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">AppData</code> 폴더의 프로그램을 실행하거나 인터넷 주소를 여는 작업을 찾아 삭제합니다.</li>
+  </ol>
+
+  <h2 id="c5">5. 바로가기·브라우저 정책 변조</h2>
+  <p>크롬 바로가기의 <b>대상</b> 칸 끝에 광고 주소가 붙어 있거나, 크롬 정책으로 시작 페이지·팝업 허용이 강제된 경우입니다. 주소창에 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://policy</code>를 입력하면 적용된 정책이 보입니다. 직접 설정한 적 없는 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">PopupsAllowedForUrls</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">RestoreOnStartupURLs</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">ExtensionInstallForcelist</code>가 있다면 의심하세요.</p>
+
+  <h2 id="c6">6. 확장 프로그램</h2>
+  <p><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://extensions</code>에서 설치한 기억이 없거나 "모든 웹사이트의 데이터를 읽고 변경" 권한을 가진 확장을 끄거나 삭제합니다. 그래도 안 되면 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://settings/reset</code>에서 설정을 기본값으로 복원합니다(즐겨찾기·비밀번호는 유지).</p>
+
+  <h2>한 번에 확인하려면</h2>
+  <p>위 항목을 하나씩 보는 것이 번거롭다면 <a href="https://pcsshmphy-code.github.io/popupshield/">광고팝업차단기</a>가 2~6번을 한 번에 검사하고, 광고 원인일 가능성이 높은 항목만 백업 후 치료합니다. 방문 기록에서 광고 창이 몇 번 열렸는지, 그중 PC 프로그램이 연 것이 몇 건인지도 알려 줍니다.</p>
+
+<div style="background:#14284b;color:#fff;padding:18px 20px;margin:28px 0 8px;border-radius:10px;">
+<b style="font-size:1.1em;">광고팝업차단기 — 무료 Windows 도구</b><br>
+광고 창을 띄우는 프로그램·알림·예약 작업·바로가기 변조를 한 번에 검사하고, 백업한 뒤 치료합니다. 설치가 필요 없고 기록을 밖으로 보내지 않습니다.<br><br>
+<a href="https://github.com/pcsshmphy-code/popupshield/releases/latest" style="display:inline-block;background:#f5b301;color:#14284b;font-weight:bold;padding:9px 16px;border-radius:8px;text-decoration:none;">무료 다운로드</a>
+&nbsp;<a href="https://pcsshmphy-code.github.io/popupshield/" style="color:#cfe0ff;">사용 방법 보기</a>
+</div>

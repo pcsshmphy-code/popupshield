@@ -1,0 +1,37 @@
+<p>크롬을 켤 때마다 모르는 검색 사이트가 열리거나, 주소창 검색 결과가 낯선 사이트를 거쳐 나온다면 누군가 <b>시작 페이지나 기본 검색엔진</b>을 바꾼 것입니다. 바꾸는 방법은 네 가지이고, 아래 순서대로 확인하면 대부분 10분 안에 해결됩니다.</p>
+
+  <h2>1. 설정에서 직접 바뀐 경우</h2>
+  <ol>
+    <li>주소창에 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://settings/onStartup</code>을 입력합니다. <b>특정 페이지 또는 페이지 모음 열기</b>에 모르는 주소가 있으면 삭제하고 <b>새 탭 페이지 열기</b>를 고릅니다.</li>
+    <li><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://settings/searchEngines</code>에서 기본 검색엔진을 Google·네이버 등으로 바꾸고, 모르는 검색엔진은 <b>⋮ → 삭제</b>합니다.</li>
+  </ol>
+  <p>설정을 바꿔도 다시 돌아온다면 아래 2~4번 중 하나가 원인입니다.</p>
+
+  <h2>2. 확장 프로그램이 설정을 붙잡고 있는 경우</h2>
+  <p>설정 화면에 <b>"이 설정은 ○○ 확장 프로그램에서 제어합니다"</b>라는 문구와 <b>사용 중지</b> 버튼이 보이면, 그 확장이 범인입니다. <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://extensions</code>에서 해당 확장을 삭제하세요. 자세한 구별법은 <a href="https://popupshield.blogspot.com/2026/12/extension-check.html">광고형 확장 프로그램 구별하는 법</a>을 보세요.</p>
+
+  <h2>3. 정책으로 강제된 경우</h2>
+  <p>설정 항목이 회색으로 잠겨 있고 건물 모양 아이콘이 보이면 <b>정책</b>으로 강제된 것입니다.</p>
+  <ol>
+    <li><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://policy</code>를 엽니다.</li>
+    <li>아래 이름이 있는지 봅니다: <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">HomepageLocation</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">RestoreOnStartupURLs</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">DefaultSearchProviderSearchURL</code>, <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">NewTabPageLocation</code>.</li>
+    <li>회사·학교에서 관리하는 PC가 아닌데 이런 값이 있다면 광고 프로그램이 넣은 것입니다. 정리 방법은 <a href="https://popupshield.blogspot.com/2026/12/managed-by-organization.html">"조직에서 관리하는 브라우저" 문구 해결법</a>에 있습니다.</li>
+  </ol>
+
+  <h2>4. 바로가기에 주소가 붙은 경우</h2>
+  <p>작업 표시줄이나 바탕화면의 크롬 아이콘을 눌렀을 때만 이상한 사이트가 열린다면 바로가기가 변조된 것입니다.</p>
+  <ol>
+    <li>바탕화면의 크롬 아이콘을 오른쪽 클릭 → <b>속성</b>을 엽니다.</li>
+    <li><b>대상</b> 칸이 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">"C:\Program Files\Google\Chrome\Application\chrome.exe"</code>로 끝나야 정상입니다. 뒤에 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">http://…</code> 주소나 <code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">--load-extension</code>이 붙어 있으면 지우고 <b>확인</b>을 누릅니다.</li>
+    <li>작업 표시줄에 고정된 아이콘은 고정을 풀고, 크롬을 실행한 뒤 다시 고정하는 것이 가장 간단합니다.</li>
+  </ol>
+
+  <h2>그래도 안 되면</h2>
+  <p><code style="background:#f2f3f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:0.92em;">chrome://settings/reset</code> → <b>설정을 기본값으로 복원</b>을 누르면 시작 페이지·검색엔진·확장 상태가 초기화됩니다(즐겨찾기·비밀번호는 유지). 단, 3번(정책)과 4번(바로가기)은 초기화로 고쳐지지 않습니다. <a href="https://pcsshmphy-code.github.io/popupshield/">광고팝업차단기</a>는 2~4번을 한 번에 검사하고, 변조된 정책·바로가기를 백업 후 고칩니다.</p>
+
+<div style="background:#14284b;color:#fff;padding:18px 20px;margin:28px 0 8px;border-radius:10px;">
+<b style="font-size:1.1em;">광고팝업차단기 — 무료 Windows 도구</b><br>
+광고 창을 띄우는 프로그램·알림·예약 작업·바로가기 변조를 한 번에 검사하고, 백업한 뒤 치료합니다. 설치가 필요 없고 기록을 밖으로 보내지 않습니다.<br><br>
+<a href="https://github.com/pcsshmphy-code/popupshield/releases/latest" style="display:inline-block;background:#f5b301;color:#14284b;font-weight:bold;padding:9px 16px;border-radius:8px;text-decoration:none;">무료 다운로드</a>
+&nbsp;<a href="https://pcsshmphy-code.github.io/popupshield/" style="color:#cfe0ff;">사용 방법 보기</a>
+</div>
